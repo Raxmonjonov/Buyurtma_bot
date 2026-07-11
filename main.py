@@ -15,7 +15,7 @@ import aiosqlite
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from aiogram.exceptions import TelegramBadRequest, TelegramNetworkError
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
@@ -179,8 +179,6 @@ class ErrorMiddleware:
             return await handler(event, data)
         except TelegramBadRequest as e:
             logger.warning("TelegramBadRequest: %s", e)
-        except TelegramNetworkError as e:
-            logger.error("TelegramNetworkError: %s", e)
         except Exception as e:
             logger.exception("Kutilmagan xatolik: %s", e)
             user_id = getattr(getattr(event, "from_user", None), "id", "N/A")
